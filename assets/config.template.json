@@ -1,0 +1,39 @@
+{
+  "target_language": "Korean",
+  "whisper_language_code": "ko",
+  "teacher_name": "Teacher",
+  "student_name": "Student",
+  "input": {
+    "source_dir": "~/path/to/your/recordings",
+    "file_extensions": [".mp4", ".mov", ".m4v"],
+    "input_type": "video",
+    "filename_date_pattern": "Language_Class_MM_DD_YYYY",
+    "date_regex": "(?P<month>\\d{2})_(?P<day>\\d{2})_(?P<year>\\d{4})"
+  },
+  "analysis": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-20250514",
+    "max_tokens": 16000,
+    "temperature": 0.3,
+    "api_key_env": "ANTHROPIC_API_KEY"
+  },
+  "output": {
+    "destination": "notion",
+    "notion_database_id": "",
+    "obsidian_vault_dir": "",
+    "markdown_dir": "output/markdown",
+    "anki_dir": "output/anki",
+    "min_confidence": "medium"
+  },
+  "cleanup": {
+    "mode": "recommended",
+    "remove_full_audio": true,
+    "remove_audio_chunks": true,
+    "keep_transcript_json": true,
+    "keep_analysis_json": true
+  },
+  "auto_fetch": {
+    "enabled": false,
+    "check_interval_minutes": null
+  }
+}
